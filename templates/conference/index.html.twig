@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livre d'or des conférences{% endblock %}
+
+{% block container %}
+    <h1>Faîtes-nous un retour !!!</h1>
+
+    <ul class="list-group">
+    {% for conference in conferences %}
+        <li class="list-group-item list-group-item-action">
+            {{ conference.name ~ ' (' ~ conference.year ~ ')' }}
+            <a class="btn btn-sm btn-primary" href="{{ path('ficheConference', { id : conference.id}) }}">Ouvrir</a>
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock %}

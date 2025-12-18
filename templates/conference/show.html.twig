@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fiche de la conférence{% endblock %}
+
+{% block container %}
+    <h1>Conférence : {{ conference.name }}{% if conference.international %} (International){% endif %}</h1>
+
+    <h2>Ville : {{ conference.city }}</h2>
+    <h2>Année : {{ conference.year }}</h2>
+
+    <a class="btn btn-primary" href="{{ path('app_conference') }}">Retour à la liste</a>
+
+    <h1>Liste des commentaires</h1>
+    <ul class="list-group">
+    {% for comment in comments %}
+        <li class="list-group-item list-group-item-action">
+            Commentaire de {{ comment.author ~ ' (' ~ comment.email ~ ')' }}, le {{ comment.createdAt |date('d/m/y') }}
+            {{ comment.text }}
+        </li>
+    {% endfor %}
+    </ul>
+    {% if previous >= 0 %}
+        <a class="btn btn-sm btn-primary" href="{{ path('ficheConference', { id: conference.id, offset: previous }) }}">Précédent</a>
+    {% endif %}
+        Il y a {{ comments|length~' commentaire'~( comments|length > 1 ? 's' : '') }}
+    {% if next < comments|length %}
+        <a class="btn btn-sm btn-primary" href="{{ path('ficheConference', { id: conference.id, offset: next }) }}">Suivant</a>
+    {% endif %}
+{% endblock %}
